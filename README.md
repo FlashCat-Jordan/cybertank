@@ -27,20 +27,6 @@
 | 屏幕 | ST7789，SPI，240×240 方屏，1.54 寸 |
 | 按键 | BOOT（GPIO0） |
 
-固件使用的引脚：
-
-| 信号 | GPIO |
-|---|---|
-| SCLK | 48 |
-| MOSI | 45 |
-| DC | 47 |
-| RST | 1 |
-| CS | 不接 |
-| 背光 | 38 |
-| BOOT | 0 |
-
-换别的 ESP32-S3 板子也能跑，改 `firmware/CyberTank.ino` 顶部的 `PIN_*` 常量就行。
-
 ## 烧录
 
 ### 预编译固件
@@ -123,7 +109,6 @@ arduino-cli upload  --fqbn "esp32:esp32:esp32s3:FlashSize=16M,PSRAM=opi,CDCOnBoo
 | 物种、配色、体质 | `sprites.h` 中 `SPECIES[]` |
 | 饥饿节奏 | `careKeyOf()` 里的 8 / 24 / 48 小时 |
 | 标题和热点名 | `AP_SSID` |
-| 引脚 | `CyberTank.ino` 顶部的 `PIN_*` |
 
 精灵数据是 `uint8_t` 数组，格式为 `{宽, 高, 像素...}`。像素值 0 是透明，1 描边，2 暗部，3 主色，4 亮部，5 鳍，6 眼白，7 瞳孔，运行时按物种基色生成调色板。
 
